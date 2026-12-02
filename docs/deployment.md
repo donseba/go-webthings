@@ -457,7 +457,6 @@ The log goes to standard error: the address it serves on, the setup link while n
 A container image needs the same pieces:
 
 - a build stage with Go that builds as `task build` does, with `CGO_ENABLED=0` and `-tags nodynamic`, so the runtime image can be Alpine or `scratch` as well as Debian slim;
-- until go-webthings has a release, its checkout in the build context, because the starter's `go.mod` points to `../go-webthings`;
 - the binary, `templates/` and `translations/` in the working directory;
 - a volume for the state folder;
 - CA certificates, and time zone data unless the binary embeds it;

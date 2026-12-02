@@ -13,27 +13,25 @@ Start a site from the starter repository, run it locally, and find your way arou
 The starter is a complete website: `main.go` with the configuration and the modules, and a `templates/` folder with two themes. `default/` is plain HTML without JavaScript that uses every field of its data; `editorial/` is a finished design with HTMX navigation. Editors choose one under **Theme** in the admin.
 
 ```sh
-git clone https://github.com/donseba/go-webthings-clone my-site
+go run golang.org/x/tools/cmd/gonew@latest github.com/donseba/go-webthings-clone example.com/my-site
 cd my-site
 ```
 
-Change the module path in `go.mod` to your own. Until go-webthings has a tagged release, the starter's `go.mod` builds against a checkout next to it, so clone that too:
+[gonew](https://pkg.go.dev/golang.org/x/tools/cmd/gonew) copies the starter into a new folder, `my-site`, and renames its module to `example.com/my-site`. Use your own module path, such as `github.com/you/my-site`. The copy has no git history, so start your own with `git init`.
 
-```sh
-git clone https://github.com/donseba/go-webthings ../go-webthings
-```
-
-For now go-webthings itself builds only against development branches of go-partial, go-router, go-form, go-importmap and go-translator, in a Go workspace; its [README](../README.md#development) names them. Run the starter in that workspace too.
+The starter requires a released go-webthings, so the first run downloads it and its libraries like any other dependency. No other checkout and no Go workspace are needed.
 
 The folder holds:
 
 ```text
 main.go         configuration and the list of modules
+main_test.go    starts the site on a test database and renders every kind of page
 templates/      one folder per theme
   default/        the plain theme: layout, pages and one folder per module
   default/assets/ CSS, JavaScript and images, served at /theme/
   editorial/      a second, complete theme with HTMX navigation
-importmap.json  the themes' JavaScript packages, vendored in assets/vendor/
+importmap.json  the themes' JavaScript packages, vendored in assets/packages/
+assets.go       embeds assets/packages/ and makes it the site's import map
 translations/   the website's own texts per language (en.po, nl.po, ...)
 var/            database and uploads, created on first start
 ```
