@@ -38,10 +38,10 @@ The demo and the starter vendor it with [go-importmap](https://github.com/donseb
 }
 ```
 
-`importmap vendor` downloads them into `assets/vendor/`: `htmx/htmx.esm.min.js`, `htmx/LICENSE` and `importmap.lock.json`, which lists each file with its source and SHA-384 integrity. The demo and the starter run it with `go generate` (their `task vendor`) and embed the folder:
+`importmap vendor` downloads them into a folder of the site, here `assets/packages/`: `htmx/htmx.esm.min.js`, `htmx/LICENSE` and `importmap.lock.json`, which lists each file with its source and SHA-384 integrity. Don't name the folder `vendor`: a Go module leaves out the files below a folder of that name, so a site copied with `gonew` or downloaded as a module would miss them. The starter runs it with `go generate` (its `task vendor`) and embeds the folder:
 
 ```go
-//go:generate go run github.com/donseba/go-importmap/cmd/importmap vendor -config importmap.json -out assets/vendor
+//go:generate go run github.com/donseba/go-importmap/cmd/importmap vendor -config importmap.json -out assets/packages
 
 //go:embed assets
 var assetFiles embed.FS
@@ -53,13 +53,13 @@ func importMap() (*importmap.ImportMap, error) {
         return nil, err
     }
 
-    return importmap.FromFS(files, "vendor/"+importmap.LockFile)
+    return importmap.FromFS(files, "packages/"+importmap.LockFile)
 }
 ```
 
 The site needs no copy of go-partial's browser clients. When the site starts, core adds them to its import map under the names scripts import them by, at `/assets/` with a version: `partial-interactions`, which `clientAttrs` needs for `"reloadOnError"` and `"submitConfirm"`, `partial-flash` and `partial-sse`. A name the site maps itself keeps the site's mapping. With `Config.Assets` the clients are among the site's files, and a file of the same name in that folder replaces core's. An import map of the site's own in `Config.ImportMap`, such as this one, gets core's copies, unless a client's file is among its own files, such as a `partial-flash.js` in the folder given to `importmap.FromFS`: that file is used instead. Either way the clients carry their integrity, like the site's other files. A site with neither has no import map.
 
-Commit `assets/vendor/`, so building the site needs no network either. Run `importmap vendor` again after changing `importmap.json`. `FromFS` checks every vendored file against the lock and returns an error when one does not match, so the demo does not start with a changed file; `go run github.com/donseba/go-importmap/cmd/importmap verify -out assets/vendor` checks the same without starting the site, for CI.
+Commit `assets/packages/`, so building the site needs no network either. Run `importmap vendor` again after changing `importmap.json`. `FromFS` checks every vendored file against the lock and returns an error when one does not match, so the site does not start with a changed file; `go run github.com/donseba/go-importmap/cmd/importmap verify -out assets/packages` checks the same without starting the site, for CI.
 
 `Config.ImportMap` takes the import map:
 
@@ -88,7 +88,7 @@ The site serves the embedded files at `/assets/`, with a version from each file'
 <script type="importmap">
 {
   "imports": {
-    "htmx": "/assets/vendor/htmx/htmx.esm.min.js?v=9481657c08f4d363",
+    "htmx": "/assets/packages/htmx/htmx.esm.min.js?v=9481657c08f4d363",
     "partial-flash": "/assets/partial-flash.js?v=60e5df53e40a18e9",
     "partial-interactions": "/assets/partial-interactions.js?v=d8a76b4a43a6496e",
     "partial-sse": "/assets/partial-sse.js?v=a0f0d65652166f47"
@@ -97,7 +97,7 @@ The site serves the embedded files at `/assets/`, with a version from each file'
     "/assets/partial-flash.js?v=60e5df53e40a18e9": "sha384-YOXfU+QKGOm1S7l6qDXMeljvUGkE517dLGoJyACRoi2wEyVWHbaw/qnZUZ2z4JUk",
     "/assets/partial-interactions.js?v=d8a76b4a43a6496e": "sha384-2KdrSkOmSW69IuWFe06CoM5FD1wB6V6JJbV/XyUCaRBGsQsGkCMQpKcrngHBXwYm",
     "/assets/partial-sse.js?v=a0f0d65652166f47": "sha384-oPDWVlIWb0djQk9kQhJlRDZoj/pHABnjUmz7vwjcGt5axvSWK8TUsJxfZ/pRAsTY",
-    "/assets/vendor/htmx/htmx.esm.min.js?v=9481657c08f4d363": "sha384-lIFlfAj002Phzxvrea858KMM3/dXelBFF5rq+Oh5lChznUWuVI0mabAEUnsRa/2W"
+    "/assets/packages/htmx/htmx.esm.min.js?v=9481657c08f4d363": "sha384-lIFlfAj002Phzxvrea858KMM3/dXelBFF5rq+Oh5lChznUWuVI0mabAEUnsRa/2W"
   }
 }
 </script>

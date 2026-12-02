@@ -13,13 +13,11 @@ Start a site from the starter repository, run it locally, and find your way arou
 The starter is a complete website: `main.go` with the configuration and the modules, and a `templates/` folder with two themes. `default/` is plain HTML without JavaScript that uses every field of its data; `editorial/` is a finished design with HTMX navigation. Editors choose one under **Theme** in the admin.
 
 ```sh
-git clone --depth 1 https://github.com/donseba/go-webthings-clone my-site
+go run golang.org/x/tools/cmd/gonew@latest github.com/donseba/go-webthings-clone example.com/my-site
 cd my-site
-rm -rf .git
-go mod edit -module example.com/my-site
 ```
 
-This copies the starter into `my-site`, drops the starter's git history, and renames the module to `example.com/my-site`. Use your own module path, such as `github.com/you/my-site`, and start your own history with `git init`.
+[gonew](https://pkg.go.dev/golang.org/x/tools/cmd/gonew) copies the starter into a new folder, `my-site`, and renames its module to `example.com/my-site`. Use your own module path, such as `github.com/you/my-site`. The copy has no git history, so start your own with `git init`.
 
 The starter requires a released go-webthings, so the first run downloads it and its libraries like any other dependency. No other checkout and no Go workspace are needed.
 
@@ -32,8 +30,8 @@ templates/      one folder per theme
   default/        the plain theme: layout, pages and one folder per module
   default/assets/ CSS, JavaScript and images, served at /theme/
   editorial/      a second, complete theme with HTMX navigation
-importmap.json  the themes' JavaScript packages, vendored in assets/vendor/
-assets.go       embeds assets/vendor/ and makes it the site's import map
+importmap.json  the themes' JavaScript packages, vendored in assets/packages/
+assets.go       embeds assets/packages/ and makes it the site's import map
 translations/   the website's own texts per language (en.po, nl.po, ...)
 var/            database and uploads, created on first start
 ```
