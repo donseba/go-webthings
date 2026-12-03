@@ -395,6 +395,12 @@ func (a *Admin) reviewPanel(r *http.Request, revisions Revisions, panel *Revisio
 		}
 
 		reject := a.Form(r, rejectInput{}, revisions.URL("revision-reject", "revision", selected.ID, locale), "Reject")
+
+		// Both forms have a note, side by side: without a prefix both are
+		// "Note", and the label of the reason points to the approval's note.
+		approve.Info.IDPrefix = "approve"
+		reject.Info.IDPrefix = "reject"
+
 		panel.Approve = &approve
 		panel.Reject = &reject
 	}

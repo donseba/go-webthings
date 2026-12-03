@@ -6,6 +6,9 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
 	"testing"
 
 	webthings "github.com/donseba/go-webthings"
@@ -74,5 +77,50 @@ func screens(asset *string) webthings.Module {
 
 			return webthings.Parts{Public: routes}, nil
 		},
+	}
+}
+
+// idAttribute finds the id attributes of a page.
+var idAttribute = regexp.MustCompile(`\sid="([^"]+)"`)
+
+// expectUniqueIDs fails for every id that occurs more than once on page: a
+// label, an aria reference or a link to it finds only the first.
+func expectUniqueIDs(t *testing.T, page string) {
+	t.Helper()
+
+	count := map[string]int{}
+
+	for _, m := range idAttribute.FindAllStringSubmatch(page, -1) {
+		count[m[1]]++
+	}
+
+	var doubled []string
+
+	for id, n := range count {
+		if n > 1 {
+			doubled = append(doubled, id)
+		}
+	}
+
+	slices.Sort(doubled)
+
+	for _, id := range doubled {
+		t.Errorf("the id %q occurs %d times", id, count[id])
+	}
+}
+
+// expectLabel checks that the field with id on page has a label of its own
+// that starts with text, as go-form renders it: the label's for and the
+// field's aria-labelledby.
+func expectLabel(t *testing.T, page, id, text string) {
+	t.Helper()
+
+	label := regexp.MustCompile(`<label[^>]*\sfor="` + regexp.QuoteMeta(id) + `"[^>]*>\s*` + regexp.QuoteMeta(text))
+	if !label.MatchString(page) {
+		t.Errorf("no label %q for the field %q", text, id)
+	}
+
+	if !strings.Contains(page, `aria-labelledby="`+id+`_label"`) {
+		t.Errorf("the field %q is not labelled by %q", id, id+"_label")
 	}
 }

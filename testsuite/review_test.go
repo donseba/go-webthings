@@ -147,6 +147,13 @@ func TestReviewWorkflow(t *testing.T) {
 	// A rejection needs a note, and the writer sees it.
 	reviewer.Expect(editor, http.StatusOK, "Review this revision", "Approve", "Reject")
 
+	// The approval and the rejection each have a note of their own, side
+	// by side.
+	_, page := reviewer.Get(editor)
+	expectUniqueIDs(t, page)
+	expectLabel(t, page, "approve-Note", "Note")
+	expectLabel(t, page, "reject-Note", "Reason for rejection")
+
 	if status, _ := reviewer.PostStatus(
 		editor,
 		revision+"/reject?locale=en",
@@ -185,6 +192,11 @@ func TestReviewWorkflow(t *testing.T) {
 	thirdRevision := third + "/revisions/" + thirdDraft.Revision.ID
 	writer.Post(third+"?locale=en", thirdRevision+"/submit?locale=en", url.Values{})
 	admin.Expect(third+"?locale=en", http.StatusOK, "Publish this revision now")
+
+	_, page = admin.Get(third + "?locale=en")
+	expectUniqueIDs(t, page)
+	expectLabel(t, page, "approve-Publish", "Publish this revision now")
+
 	admin.Post(third+"?locale=en", thirdRevision+"/approve?locale=en", url.Values{"Publish": {"true"}})
 	admin.Visitor().Expect("/en/news/third", http.StatusOK, "Third")
 
