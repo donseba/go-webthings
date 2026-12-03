@@ -257,7 +257,7 @@ The starter's `main.go` reads these variables. They are the starter's own choice
 | `WEBTHINGS_STATE_DIR` | `StateDir` | `var` |
 | `WEBTHINGS_DB_DRIVER` | `Driver` | `sqlite` |
 | `WEBTHINGS_DB_DSN` | `DSN` | empty |
-| `WEBTHINGS_ADMIN_LANGUAGE` | `AdminLanguage` | `nl` |
+| `WEBTHINGS_ADMIN_LANGUAGE` | `AdminLanguage` | `en` |
 | `WEBTHINGS_ADMIN_EMAIL` | `AdminEmail` | empty; `task run` and `task dev` set a local default |
 | `WEBTHINGS_ADMIN_PASSWORD` | `AdminPassword` | empty; `task run` and `task dev` set a local default |
 | `WEBTHINGS_INSECURE_HTTP` | `Insecure`, when `true` | empty; `task run` and `task dev` set `true` |
@@ -272,7 +272,7 @@ The starter's `main.go` reads these variables. They are the starter's own choice
 | `WEBTHINGS_LISTEN` | the address to serve on | `127.0.0.1:8092` |
 | `WEBTHINGS_THEME` | the theme `task templates` writes into | `default` |
 
-With `WEBTHINGS_SMTP_HOST` set, the starter stops at once when `WEBTHINGS_SMTP_FROM` is missing or `WEBTHINGS_SMTP_PORT` is not a number. It sets the languages in code (`nl` and `en`). Set `WEBTHINGS_BASE_URL`, `WEBTHINGS_TRUSTED_PROXIES` and the mail server before going live. With `WEBTHINGS_DEVELOPMENT=true` it logs `development mode (WEBTHINGS_DEVELOPMENT): …` at start; never set it in production. It reads no variables for logs or metrics; add them in your copy when you need them.
+With `WEBTHINGS_SMTP_HOST` set, the starter stops at once when `WEBTHINGS_SMTP_FROM` is missing or `WEBTHINGS_SMTP_PORT` is not a number. It sets the site's first language in code, English (`en`); editors add others under **Site settings**. Set `WEBTHINGS_BASE_URL`, `WEBTHINGS_TRUSTED_PROXIES` and the mail server before going live. With `WEBTHINGS_DEVELOPMENT=true` it logs `development mode (WEBTHINGS_DEVELOPMENT): …` at start; never set it in production. It reads no variables for logs or metrics; add them in your copy when you need them.
 
 The starter also has an `admin` command: `go run . admin you@example.com` creates an administrator with `InviteAdministrator` (see below) and prints the link, valid for one hour, where its owner chooses the password. Without `BaseURL`, the link is on the address of `WEBTHINGS_LISTEN`.
 

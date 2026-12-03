@@ -22,7 +22,7 @@ go-webthings fits one kind of project well: a website that editors keep up to da
 
 ### Start a site
 
-Copy the starter, a complete website with two themes, and follow [Tutorial: your first site](tutorial-first-site.md). It takes about twenty minutes, from an empty folder to a site with its own name, design, pages and news. [Getting started](getting-started.md) covers the same ground as a reference.
+Copy the starter, a complete website with two themes, and follow the tutorial [Your first site](tutorial-first-site.md). It takes about twenty minutes, from an empty folder to a site with its own name, design, pages and news. [Getting started](getting-started.md) covers the same ground as a reference.
 
 ### Use one package in your own application
 

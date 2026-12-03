@@ -2,7 +2,7 @@
 
 Start a site from the starter repository, run it locally, and find your way around the admin and the templates.
 
-To see a finished site first, look around [the demo](https://demo.gowebthings.com): the website of a made-up ceramics studio. Its admin opens with a read-only account of your own, so you can see every screen without changing anything. To learn by building, step by step, follow [Tutorial: your first site](tutorial-first-site.md).
+To see a finished site first, look around [the demo](https://demo.gowebthings.com): the website of a made-up ceramics studio. Its admin opens with a read-only account of your own, so you can see every screen without changing anything. To learn by building, step by step, follow the tutorial [Your first site](tutorial-first-site.md).
 
 ## What you need
 
@@ -44,7 +44,7 @@ var/            database and uploads, created on first start
 task run
 ```
 
-Open http://127.0.0.1:8092/ for the site and http://127.0.0.1:8092/admin/ for the admin. `/admin` is the default admin path; [`Config.AdminPath`](configuration.md#admin-path) can move it. The starter's admin is in Dutch; this guide uses its English names, which `WEBTHINGS_ADMIN_LANGUAGE=en task run` shows.
+Open http://127.0.0.1:8092/ for the site and http://127.0.0.1:8092/admin/ for the admin. `/admin` is the default admin path; [`Config.AdminPath`](configuration.md#admin-path) can move it. The starter's site and admin start in English; `WEBTHINGS_ADMIN_LANGUAGE=nl task run` shows the admin in Dutch.
 
 The first start creates the database in `var/`, a published home page, and an administrator from `WEBTHINGS_ADMIN_EMAIL` and `WEBTHINGS_ADMIN_PASSWORD`. `task run` sets local defaults for both, `admin@example.test` and `change-me-please`; use your own for a real site. Once any account exists, these variables are ignored. Started without them, for example with `WEBTHINGS_INSECURE_HTTP=true go run .`, the site logs a one-time link, `http://127.0.0.1:8092/admin/setup?token=…`, where you create the first administrator yourself.
 
@@ -70,7 +70,7 @@ It serves on the same address with `WEBTHINGS_DEVELOPMENT=true`, which sets `Con
 
 ## Set up the site
 
-After you create the first administrator with the setup link, the admin opens **Getting started**, in Dutch **Aan de slag**: a guide through what a new site needs. Its steps:
+After you create the first administrator with the setup link, the admin opens **Getting started**: a guide through what a new site needs. Its steps:
 
 1. **Site**: the languages, the timezone, and the site's title and tagline in each language.
 2. **Theme**: the theme, its colours and settings, and the logo.
