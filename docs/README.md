@@ -13,7 +13,14 @@ These guides are also published at https://docs.gowebthings.com/go-webthings. Th
 
 ## Tutorials
 
-- [Tutorial: your first site](tutorial-first-site.md)
+- [Your first site](tutorial-first-site.md)
+- [Your own design](tutorial-own-design.md)
+- [An agenda with sign-ups](tutorial-agenda.md)
+- [Working together](tutorial-together.md)
+- [Two languages](tutorial-languages.md)
+- [Visitors and e-mail](tutorial-visitors.md)
+- [A module of your own](tutorial-own-module.md)
+- [Put it online](tutorial-online.md)
 
 ## Build the site
 
