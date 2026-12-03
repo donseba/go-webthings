@@ -4,8 +4,8 @@ filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/donseba/go-clue v0.18.0 h1:fWHcQzG3KFXZTXeDg4r55yFC9w7gcjbO7j09plO+KpA=
-github.com/donseba/go-clue v0.18.0/go.mod h1:LP0DkGlsfshhbVIrdJVGaIpfiwxUHPqwUzzbvbU3njM=
+github.com/donseba/go-clue v0.20.0 h1:dZ/BecTpfrRTf1K/+zU6Ido+dy2MJCp4xdeWXfJTzMs=
+github.com/donseba/go-clue v0.20.0/go.mod h1:LP0DkGlsfshhbVIrdJVGaIpfiwxUHPqwUzzbvbU3njM=
 github.com/donseba/go-form/v2 v2.6.0 h1:XeLtNgMKDdNNFcCabxAiDGw1YYA/p5L1Q70eOzvDpb4=
 github.com/donseba/go-form/v2 v2.6.0/go.mod h1:ij5B/zdQIpiLnToMOC5ihiKNO1DnpqBJqdlvdPWhUv8=
 github.com/donseba/go-importmap v1.5.0 h1:i1W8MVg6iLgpBUgTiwLNEhkimIzU25639Wyk2plB0go=
