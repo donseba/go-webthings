@@ -10,6 +10,8 @@ itself only brings its templates and assets.
 
 Start a site from [go-webthings-clone](https://github.com/donseba/go-webthings-clone); see
 [go-webthings-demo](https://github.com/donseba/go-webthings-demo) for a complete, designed example.
+It runs at [demo.gowebthings.com](https://demo.gowebthings.com), where you can
+look around the admin with a read-only account of your own.
 
 ```go
 app := webthings.New(webthings.Config{
