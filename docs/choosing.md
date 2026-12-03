@@ -37,7 +37,7 @@ go-webthings is built on packages that work on their own in any `net/http` appli
 | [go-importmap](https://docs.gowebthings.com/go-importmap) | JavaScript packages through an import map, without a build step |
 | [go-clue](https://docs.gowebthings.com/go-clue) | Checks of your templates against the data they get, in your editor |
 
-Add one where it helps and keep the rest of your application as it is.
+Add one where it helps and keep the rest of your application as it is. The tutorial [One package in your own app](tutorial-one-package.md) does so with go-partial and htmx, in a small `net/http` app.
 
 ## See it first
 

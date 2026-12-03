@@ -21,6 +21,7 @@ These guides are also published at https://docs.gowebthings.com/go-webthings. Th
 - [Visitors and e-mail](tutorial-visitors.md)
 - [A module of your own](tutorial-own-module.md)
 - [Put it online](tutorial-online.md)
+- [One package in your own app](tutorial-one-package.md)
 
 ## Build the site
 
