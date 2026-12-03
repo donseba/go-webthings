@@ -2,6 +2,8 @@
 
 Start a site from the starter repository, run it locally, and find your way around the admin and the templates.
 
+To see a finished site first, look around [the demo](https://demo.gowebthings.com): the website of a made-up ceramics studio. Its admin opens with a read-only account of your own, so you can see every screen without changing anything.
+
 ## What you need
 
 - Go 1.27 or newer.
