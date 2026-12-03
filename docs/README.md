@@ -7,8 +7,21 @@ These guides are also published at https://docs.gowebthings.com/go-webthings. Th
 ## Start
 
 - [Introduction](introduction.md)
+- [Is go-webthings for you?](choosing.md)
 - [Getting started](getting-started.md)
 - [Configuration](configuration.md)
+
+## Tutorials
+
+- [Your first site](tutorial-first-site.md)
+- [Your own design](tutorial-own-design.md)
+- [An agenda with sign-ups](tutorial-agenda.md)
+- [Working together](tutorial-together.md)
+- [Two languages](tutorial-languages.md)
+- [Visitors and e-mail](tutorial-visitors.md)
+- [A module of your own](tutorial-own-module.md)
+- [Put it online](tutorial-online.md)
+- [One package in your own app](tutorial-one-package.md)
 
 ## Build the site
 

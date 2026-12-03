@@ -134,6 +134,8 @@ The main other dependencies are the three database drivers, sqlx, goldmark for M
 
 ## Next steps
 
+- [Is go-webthings for you?](choosing.md) helps you decide, and shows the two ways in.
+- The tutorial [Your first site](tutorial-first-site.md) builds a site step by step.
 - [Getting started](getting-started.md) runs the starter site.
 - [Configuration](configuration.md) lists every setting.
 - [Pages](pages.md) and [Templates](templates.md) explain how the site is built.

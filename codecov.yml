@@ -1,0 +1,10 @@
+# The tests run with -race against SQLite, PostgreSQL and MySQL, so the
+# lines they reach differ a little from run to run. The project check allows
+# that much: a pull request that changes no code, such as one with only
+# docs, no longer fails on it. New lines without a test still fail the patch
+# check.
+coverage:
+  status:
+    project:
+      default:
+        threshold: 0.1%
