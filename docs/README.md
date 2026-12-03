@@ -7,8 +7,13 @@ These guides are also published at https://docs.gowebthings.com/go-webthings. Th
 ## Start
 
 - [Introduction](introduction.md)
+- [Is go-webthings for you?](choosing.md)
 - [Getting started](getting-started.md)
 - [Configuration](configuration.md)
+
+## Tutorials
+
+- [Tutorial: your first site](tutorial-first-site.md)
 
 ## Build the site
 
