@@ -44,61 +44,7 @@ CREATE TABLE bakery_bread_translation (
 
 `bakery_bread` has a row per bread, with what every language shares: the `day` it is baked, from 1 for Monday to 7 for Sunday. Its other columns are the ones go-webthings fills itself: the module's instance, whether the bread is published, its place in the list, and who made, changed and deleted it, and when. `bakery_bread_translation` has the bread's `name` and `description` in each language. The tables of go-webthings start with `wt_`, so the bakery's start with `bakery_`.
 
-The file's name starts with a date and time, its version: a later change of the tables gets a file with a newer one. The site runs on SQLite, but a module may also run on PostgreSQL and MySQL, and every version needs a file for each. Create `bread/schema/20261204090000_init.postgres.sql`:
-
-```sql
-CREATE TABLE bakery_bread (
-    id         UUID PRIMARY KEY,
-    instance   VARCHAR(64) NOT NULL,
-    published  BOOLEAN NOT NULL DEFAULT FALSE,
-    position   INTEGER NOT NULL DEFAULT 0,
-    created_at TIMESTAMPTZ NOT NULL,
-    created_by UUID,
-    updated_at TIMESTAMPTZ NOT NULL,
-    updated_by UUID,
-    deleted_at TIMESTAMPTZ,
-    deleted_by UUID,
-    day        INTEGER NOT NULL DEFAULT 1
-);
-
-CREATE INDEX bakery_bread_instance ON bakery_bread (instance, position);
-
-CREATE TABLE bakery_bread_translation (
-    item_id     UUID NOT NULL REFERENCES bakery_bread (id) ON DELETE CASCADE,
-    locale      VARCHAR(35) NOT NULL,
-    name        VARCHAR(100) NOT NULL DEFAULT '',
-    description TEXT NOT NULL DEFAULT '',
-    PRIMARY KEY (item_id, locale)
-);
-```
-
-and `bread/schema/20261204090000_init.mysql.sql`:
-
-```sql
-CREATE TABLE bakery_bread (
-    id         VARCHAR(36) PRIMARY KEY,
-    instance   VARCHAR(64) NOT NULL,
-    published  BOOLEAN NOT NULL DEFAULT FALSE,
-    position   INTEGER NOT NULL DEFAULT 0,
-    created_at DATETIME(6) NOT NULL,
-    created_by VARCHAR(36) NULL,
-    updated_at DATETIME(6) NOT NULL,
-    updated_by VARCHAR(36) NULL,
-    deleted_at DATETIME(6) NULL,
-    deleted_by VARCHAR(36) NULL,
-    day        INTEGER NOT NULL DEFAULT 1,
-    INDEX bakery_bread_instance (instance, position)
-) ENGINE=InnoDB;
-
-CREATE TABLE bakery_bread_translation (
-    item_id     VARCHAR(36) NOT NULL,
-    locale      VARCHAR(35) NOT NULL,
-    name        VARCHAR(100) NOT NULL DEFAULT '',
-    description TEXT NOT NULL,
-    PRIMARY KEY (item_id, locale),
-    FOREIGN KEY (item_id) REFERENCES bakery_bread (id) ON DELETE CASCADE
-) ENGINE=InnoDB;
-```
+The file's name starts with a date and time, its version: a later change of the tables gets a file with a newer one, such as `20270110120000_add_flour.sqlite.sql`. After the version comes the database the file is for. The site runs on SQLite, so this file is all the bread needs. On PostgreSQL or MySQL a module needs a `.postgres.sql` or `.mysql.sql` file of its own, with that database's types; [Writing a module](writing-a-module.md#schema-files) shows the differences.
 
 ## The bread in Go
 
@@ -479,7 +425,7 @@ It runs the starter's own test of the templates too, and ends with `ok` for each
 ## What you built
 
 - A module is a Go package with a function `Module`; `Setup` builds its parts when the site starts.
-- Schema files create the module's tables, with a file for each database.
+- Schema files create the module's tables, for the database the site runs on.
 - `content` keeps the breads, with drafts, publishing, languages and the trash; `editor` makes their admin from a form struct.
 - A template function brings the module's content to any template.
 - `sitetest` tests the module in a whole site.

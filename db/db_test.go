@@ -180,15 +180,78 @@ func TestSchemaChangedAfterApplying(t *testing.T) {
 	})
 }
 
-func TestSchemaNeedsEveryFlavour(t *testing.T) {
+// TestSchemaForItsOwnDatabase checks that an owner with files for only the
+// site's database, such as a module that only runs on SQLite, gets its
+// tables and updates.
+func TestSchemaForItsOwnDatabase(t *testing.T) {
+	dbtest.Each(t, func(t *testing.T, database *db.DB) {
+		ctx := context.Background()
+		flavour := string(database.Dialect())
+
+		own := fstest.MapFS{
+			"20261004000000_init." + flavour + ".sql": {Data: []byte(portableSchema)},
+		}
+
+		if err := database.ApplySchema(ctx, "test", own); err != nil {
+			t.Fatal(err)
+		}
+
+		own["20261120093000_add_name."+flavour+".sql"] = &fstest.MapFile{Data: []byte(update)}
+
+		if err := database.ApplySchema(ctx, "test", own); err != nil {
+			t.Fatal(err)
+		}
+
+		if _, err := database.Exec(ctx, `INSERT INTO t_parent(id,name) VALUES(?,?)`, "a", "Ada"); err != nil {
+			t.Fatal(err)
+		}
+
+		version, err := database.SchemaVersion(own)
+		if err != nil || version != 20261120093000 {
+			t.Fatalf("version %d: %v", version, err)
+		}
+	})
+}
+
+// TestSchemaForOtherDatabases checks that an owner without files for the
+// site's database stops the start with a message that says which databases
+// it has files for.
+func TestSchemaForOtherDatabases(t *testing.T) {
 	database := dbtest.SQLite(t)
-	incomplete := fstest.MapFS{
-		"20261004000000_init.sqlite.sql":   {Data: []byte(portableSchema)},
+	others := fstest.MapFS{
 		"20261004000000_init.postgres.sql": {Data: []byte(portableSchema)},
+		"20261004000000_init.mysql.sql":    {Data: []byte(portableSchema)},
 	}
 
-	if err := database.ApplySchema(context.Background(), "test", incomplete); err == nil {
-		t.Fatal("missing mysql file accepted")
+	err := database.ApplySchema(context.Background(), "test", others)
+	if !errors.Is(err, db.ErrSchemaDialect) {
+		t.Fatalf("want ErrSchemaDialect, got %v", err)
+	}
+
+	want := "schema test: no schema files for this database (sqlite): the files are for mysql and postgres; " +
+		"add sqlite files, or run the site on mysql or postgres"
+	if err.Error() != want {
+		t.Fatalf("message:\n got %s\nwant %s", err, want)
+	}
+
+	if _, err := database.SchemaVersion(others); !errors.Is(err, db.ErrSchemaDialect) {
+		t.Fatalf("SchemaVersion: want ErrSchemaDialect, got %v", err)
+	}
+}
+
+// TestSchemaFlavoursKeepUp checks that every flavour an owner has files for
+// needs every version, so an update is not forgotten for one of them.
+func TestSchemaFlavoursKeepUp(t *testing.T) {
+	database := dbtest.SQLite(t)
+	behind := fstest.MapFS{
+		"20261004000000_init.sqlite.sql":     {Data: []byte(portableSchema)},
+		"20261120093000_add_name.sqlite.sql": {Data: []byte(update)},
+		"20261004000000_init.postgres.sql":   {Data: []byte(portableSchema)},
+	}
+
+	err := database.ApplySchema(context.Background(), "test", behind)
+	if err == nil || !strings.Contains(err.Error(), "schema versions for postgres differ from sqlite") {
+		t.Fatalf("postgres without the update: %v", err)
 	}
 }
 
