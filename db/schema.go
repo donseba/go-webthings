@@ -22,9 +22,13 @@ import (
 //	schema/20261120093000_add_avatar.sqlite.sql
 //	...
 //
-// The datetime (YYYYMMDDHHMMSS) is the version. Every version must exist for
-// every flavour. ApplySchema runs the current flavour's files that are newer
-// than the version recorded for owner in wt_schema, each in a transaction.
+// The datetime (YYYYMMDDHHMMSS) is the version. An owner has files for the
+// databases it supports: one flavour is enough for a module that only runs
+// on SQLite. Each flavour it has must have every version, so a change is not
+// forgotten for one of them, and the site's own flavour must be among them;
+// otherwise ApplySchema returns ErrSchemaDialect. ApplySchema runs the
+// current flavour's files that are newer than the version recorded for
+// owner in wt_schema, each in a transaction.
 //
 // Before the first release every owner has only its _init files: edit them
 // and recreate the development database. After a release, add new files
@@ -81,9 +85,15 @@ func (db *DB) ApplySchema(ctx context.Context, owner string, files fs.FS) error 
 	return nil
 }
 
-// ErrSchemaChanged is returned by ApplySchema for a schema file whose
-// statements changed after it was applied to the database.
-var ErrSchemaChanged = errors.New("schema file changed after it was applied")
+var (
+	// ErrSchemaChanged is returned by ApplySchema for a schema file whose
+	// statements changed after it was applied to the database.
+	ErrSchemaChanged = errors.New("schema file changed after it was applied")
+	// ErrSchemaDialect is returned by ApplySchema and SchemaVersion for an
+	// owner whose schema files are all for other databases, such as a
+	// module with only SQLite files on a site that runs on PostgreSQL.
+	ErrSchemaDialect = errors.New("no schema files for this database")
+)
 
 // checkApplied compares the checksum of an applied file with the one
 // recorded when it ran. A file applied before the checksums were kept gets
@@ -151,14 +161,15 @@ type schemaStep struct {
 }
 
 // schemaSteps returns the files for dialect in version order, after checking
-// that all flavours have the same versions.
+// that dialect is among the flavours the files are for and that those
+// flavours have the same versions.
 func schemaSteps(files fs.FS, dialect Dialect) ([]schemaStep, error) {
 	entries, err := fs.ReadDir(files, ".")
 	if err != nil {
 		return nil, err
 	}
 
-	versions := map[Dialect]map[int64]string{SQLite: {}, Postgres: {}, MySQL: {}}
+	versions := map[Dialect]map[int64]string{}
 
 	for _, entry := range entries {
 		name := entry.Name()
@@ -171,8 +182,12 @@ func schemaSteps(files fs.FS, dialect Dialect) ([]schemaStep, error) {
 			return nil, err
 		}
 
-		if _, ok := versions[flavour]; !ok {
+		if !slices.Contains([]Dialect{SQLite, Postgres, MySQL}, flavour) {
 			return nil, fmt.Errorf("schema file %s: unknown flavour %q", name, flavour)
+		}
+
+		if versions[flavour] == nil {
+			versions[flavour] = map[int64]string{}
 		}
 
 		if _, ok := versions[flavour][version]; ok {
@@ -180,6 +195,22 @@ func schemaSteps(files fs.FS, dialect Dialect) ([]schemaStep, error) {
 		}
 
 		versions[flavour][version] = name
+	}
+
+	if len(versions) == 0 {
+		return nil, nil
+	}
+
+	if _, ok := versions[dialect]; !ok {
+		flavours := make([]string, 0, len(versions))
+		for flavour := range versions {
+			flavours = append(flavours, string(flavour))
+		}
+
+		slices.Sort(flavours)
+
+		return nil, fmt.Errorf("%w (%s): the files are for %s; add %s files, or run the site on %s",
+			ErrSchemaDialect, dialect, strings.Join(flavours, " and "), dialect, strings.Join(flavours, " or "))
 	}
 
 	wanted := slices.Sorted(maps.Keys(versions[dialect]))

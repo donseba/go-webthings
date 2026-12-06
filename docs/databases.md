@@ -99,7 +99,9 @@ schema/20261120093000_add_avatar.mysql.sql
 ```
 
 - The datetime, `YYYYMMDDHHMMSS`, is the version.
-- The flavours are `sqlite`, `postgres` and `mysql`. Every version must exist in every flavour, even on a site that only uses one database; otherwise the start fails with "schema versions … differ …; add the missing files".
+- The flavours are `sqlite`, `postgres` and `mysql`. A module only needs files for the databases it runs on: a module of a site on SQLite can have `.sqlite.sql` files only.
+- On a database the files are not for, the start fails with "no schema files for this database" (`db.ErrSchemaDialect`), which names the databases they are for.
+- Every flavour a module has files for needs every version, so a change is not forgotten for one of them; otherwise the start fails with "schema versions … differ …; add the missing files". Core and the bundled modules have files for all three.
 - Only the files of the site's own database run, oldest first, and only those newer than the version in `wt_schema`.
 - Each file runs in a transaction and moves the version forward.
 - A statement ends with a semicolon at the end of a line. Lines starting with `--` are skipped.
