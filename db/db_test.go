@@ -255,6 +255,25 @@ func TestSchemaFlavoursKeepUp(t *testing.T) {
 	}
 }
 
+// TestSchemaWithoutFiles checks that a schema folder without SQL files, of
+// an owner without tables, applies nothing on any database and has version
+// 0.
+func TestSchemaWithoutFiles(t *testing.T) {
+	database := dbtest.SQLite(t)
+	empty := fstest.MapFS{
+		"README.md": {Data: []byte("No tables yet.")},
+	}
+
+	if err := database.ApplySchema(context.Background(), "test", empty); err != nil {
+		t.Fatal(err)
+	}
+
+	version, err := database.SchemaVersion(empty)
+	if err != nil || version != 0 {
+		t.Fatalf("version %d: %v", version, err)
+	}
+}
+
 func TestSQLiteDriverNames(t *testing.T) {
 	ctx := context.Background()
 
